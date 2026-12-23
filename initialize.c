@@ -127,7 +127,7 @@ t_simulation	*initialize_program(t_simulation *sim)
 		free(sim->params);
 		return (NULL);
 	}
-	sim->finished = 0;
+	sim->finished = (sim->config->number_of_compiles_required == 0);
 	sim->log_stopped = 0;
 	sim->program_init = 1;
 	return (sim);

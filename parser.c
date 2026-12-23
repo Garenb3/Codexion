@@ -70,6 +70,7 @@ int	coder_non_zero(t_config *config, int arg)
 	if (arg < 1)
 	{
 		printf("Number of Coders must be greater than 0\n");
+		free(config);
 		return (0);
 	}
 	config->number_of_coders = arg;

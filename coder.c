@@ -6,7 +6,7 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:41:04 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/12/23 18:59:32 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/23 20:43:51 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,6 +105,8 @@ void	*coder_thread(void	*params)
 	p = (t_thread_params *)params;
 	sim = p->sim;
 	coder = &sim->coders[p->i];
+	if (sim->config->number_of_coders == 1)
+		output(sim, "take", coder->id, get_time(NULL));
 	while (is_active(sim, coder))
 	{
 		req = (t_request){

@@ -6,11 +6,27 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:24:18 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/11/24 02:21:13 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/23 20:40:46 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
+
+void	take_dongles(t_simulation *sim, t_coder *coder, long current)
+{
+	long	ready;
+
+	ready = current + sim->config->time_to_compile
+		+ sim->config->dongle_cooldown;
+	output(sim, "take", coder->id, current);
+	coder->right->available = 0;
+	coder->left->available = 0;
+	coder->left->cooldown_until = ready;
+	coder->right->cooldown_until = ready;
+	coder->has_dongles = 1;
+	coder->last_comp = current;
+	pthread_cond_broadcast(&sim->scheduler->grant);
+}
 
 int	can_grant(t_simulation *sim, t_request req)
 {
@@ -27,12 +43,7 @@ int	can_grant(t_simulation *sim, t_request req)
 		&& current >= coder->right->cooldown_until
 		&& current >= coder->left->cooldown_until)
 	{
-		output(sim, "take", coder->id, current);
-		coder->right->available = 0;
-		coder->left->available = 0;
-		coder->has_dongles = 1;
-		coder->last_comp = current;
-		pthread_cond_broadcast(&sim->scheduler->grant);
+		take_dongles(sim, coder, current);
 		grant = 1;
 	}
 	unlock_dongles(coder);

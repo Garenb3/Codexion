@@ -6,7 +6,7 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:40:19 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/12/23 19:09:39 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/23 20:41:50 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void	output(t_simulation *sim, char *type, int id, long curr)
 
 	flag = 0;
 	msg = get_msg(type);
-	if (strcmp("take", type) == 0)
+	if (strcmp("take", type) == 0 && sim->config->number_of_coders > 1)
 		flag = 1;
 	pthread_mutex_lock(&sim->out_mutex);
 	if (!sim->log_stopped)

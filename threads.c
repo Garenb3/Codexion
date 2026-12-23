@@ -12,18 +12,29 @@
 
 #include "codexion.h"
 
-void	join_threads(t_simulation *sim)
+void	join_threads(t_simulation *sim, int count)
 {
 	int	i;
 
 	i = 0;
-	while (i < sim->config->number_of_coders)
+	while (i < count)
 	{
 		pthread_join(sim->coders[i].thread, NULL);
 		i++;
 	}
-	pthread_join(sim->scheduler_thread, NULL);
 	pthread_join(sim->monitor_thread, NULL);
+}
+
+int	stop_threads(t_simulation *sim, int count, int has_scheduler)
+{
+	pthread_mutex_lock(&sim->scheduler->mutex);
+	sim->finished = 1;
+	wake_all(sim->scheduler);
+	pthread_mutex_unlock(&sim->scheduler->mutex);
+	if (has_scheduler)
+		pthread_join(sim->scheduler_thread, NULL);
+	join_threads(sim, count);
+	return (0);
 }
 
 int	initialize_threads(t_simulation *sim)
@@ -41,16 +52,17 @@ int	initialize_threads(t_simulation *sim)
 		return (0);
 	if (pthread_create(&sim->scheduler_thread,
 			NULL, scheduler_thread, sim) != 0)
-		return (0);
+		return (stop_threads(sim, 0, 0));
 	while (i < sim->config->number_of_coders)
 	{
 		sim->params[i].i = i;
 		sim->params[i].sim = sim;
 		if (pthread_create(&sim->coders[i].thread,
 				NULL, coder_thread, &sim->params[i]) != 0)
-			return (0);
+			return (stop_threads(sim, i, 1));
 		i++;
 	}
-	join_threads(sim);
+	pthread_join(sim->scheduler_thread, NULL);
+	join_threads(sim, sim->config->number_of_coders);
 	return (1);
 }
