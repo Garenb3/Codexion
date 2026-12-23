@@ -6,18 +6,18 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:23:36 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/12/23 20:39:42 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/23 21:00:09 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-int	delays(t_simulation *sim, t_request *request)
+int	delays(t_simulation *sim, t_request request)
 {
 	t_coder	*coder;
 	long	ready;
 
-	coder = &sim->coders[request->coder_id - 1];
+	coder = &sim->coders[request.coder_id - 1];
 	ready = coder->left->cooldown_until;
 	if (coder->right->cooldown_until > ready)
 		ready = coder->right->cooldown_until;

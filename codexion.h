@@ -125,6 +125,6 @@ void			wake_all(t_scheduler *sch);
 int				work(t_simulation *sim, long ms);
 int				completed(t_simulation *sim);
 int				is_active(t_simulation *sim, t_coder *coder);
-int				delays(t_simulation *sim, t_request *request);
+int				delays(t_simulation *sim, t_request request);
 
 #endif
