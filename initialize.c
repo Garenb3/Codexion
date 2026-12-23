@@ -68,14 +68,8 @@ int	scheduler_inits(t_scheduler *sch)
 {
 	if (pthread_mutex_init(&sch->mutex, NULL) != 0)
 		return (0);
-	if (pthread_cond_init(&sch->orchestrator, NULL) != 0)
-	{
-		pthread_mutex_destroy(&sch->mutex);
-		return (0);
-	}
 	if (pthread_cond_init(&sch->grant, NULL) != 0)
 	{
-		pthread_cond_destroy(&sch->orchestrator);
 		pthread_mutex_destroy(&sch->mutex);
 		return (0);
 	}

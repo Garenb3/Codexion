@@ -6,7 +6,7 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:41:04 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/12/23 20:43:51 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/24 00:24:57 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,10 @@ int	request_dongles(t_simulation *sim, t_request req)
 	if (!insert(sim, req))
 	{
 		sim->finished = 1;
-		wake_all(sim->scheduler);
+		pthread_cond_broadcast(&sim->scheduler->grant);
 		pthread_mutex_unlock(&sim->scheduler->mutex);
 		return (0);
 	}
-	pthread_cond_signal(&sim->scheduler->orchestrator);
 	pthread_mutex_unlock(&sim->scheduler->mutex);
 	return (1);
 }
@@ -55,7 +54,7 @@ int	after_compilation(t_simulation *sim, t_coder *coder)
 		if (completed(sim))
 			sim->finished = 1;
 	}
-	wake_all(sim->scheduler);
+	pthread_cond_broadcast(&sim->scheduler->grant);
 	running = !sim->finished;
 	pthread_mutex_unlock(&sim->scheduler->mutex);
 	return (running);

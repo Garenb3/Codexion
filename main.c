@@ -26,7 +26,6 @@ void	scheduler_cleanup(t_simulation *sim)
 {
 	pthread_mutex_destroy(&sim->scheduler->mutex);
 	pthread_cond_destroy(&sim->scheduler->grant);
-	pthread_cond_destroy(&sim->scheduler->orchestrator);
 	free(sim->scheduler->deferred_reqs);
 	free(sim->scheduler->requests);
 	free(sim->scheduler);

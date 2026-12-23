@@ -6,7 +6,7 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:40:12 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/11/24 02:13:42 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/24 00:25:19 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,12 +47,6 @@ void	unlock_dongles(t_coder *coder)
 long	compute_deadline(t_coder *coder, t_simulation *sim)
 {
 	return (coder->last_comp + sim->config->time_to_burnout);
-}
-
-void	wake_all(t_scheduler *sch)
-{
-	pthread_cond_broadcast(&sch->grant);
-	pthread_cond_broadcast(&sch->orchestrator);
 }
 
 int	work(t_simulation *sim, long ms)

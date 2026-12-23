@@ -6,7 +6,7 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:24:18 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/12/23 20:40:46 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/24 00:25:11 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ void	reinsert_requests(t_simulation *sim)
 		if (!insert(sim, sch->deferred_reqs[i]))
 		{
 			sim->finished = 1;
-			wake_all(sch);
+			pthread_cond_broadcast(&sim->scheduler->grant);
 			break ;
 		}
 		i++;
@@ -99,8 +99,6 @@ void	*scheduler_thread(void *simulation)
 	while (1)
 	{
 		pthread_mutex_lock(&sch->mutex);
-		while (sch->request_count == 0 && !sim->finished)
-			pthread_cond_wait(&sch->orchestrator, &sch->mutex);
 		if (sim->finished)
 		{
 			pthread_mutex_unlock(&sch->mutex);
@@ -108,8 +106,7 @@ void	*scheduler_thread(void *simulation)
 		}
 		process_requests(sim);
 		reinsert_requests(sim);
-		if (sch->request_count > 0 && !sim->finished)
-			wait_scheduler(sim);
 		pthread_mutex_unlock(&sch->mutex);
+		usleep(500);
 	}
 }

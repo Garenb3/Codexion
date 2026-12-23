@@ -54,7 +54,6 @@ typedef struct s_scheduler
 	int				deferred_count;
 	pthread_mutex_t	mutex;
 	pthread_cond_t	grant;
-	pthread_cond_t	orchestrator;
 }	t_scheduler;
 
 typedef struct s_dongle
@@ -111,7 +110,6 @@ t_simulation	*initialize_program(t_simulation *sim);
 int				pop(t_simulation *sim, t_request *min);
 int				insert(t_simulation *sim, t_request new);
 int				initialize_threads(t_simulation *sim);
-void			wait_scheduler(t_simulation *sim);
 void			*coder_thread(void	*params);
 int				malloc_check(void *arr);
 void			*monitor_thread(void	*simulation);
@@ -121,7 +119,6 @@ void			*scheduler_thread(void *simulation);
 void			lock_dongles(t_coder *coder);
 void			unlock_dongles(t_coder *coder);
 long			compute_deadline(t_coder *coder, t_simulation *sim);
-void			wake_all(t_scheduler *sch);
 int				work(t_simulation *sim, long ms);
 int				completed(t_simulation *sim);
 int				is_active(t_simulation *sim, t_coder *coder);
