@@ -1,0 +1,56 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   threads.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/25 01:55:13 by gbaghsar          #+#    #+#             */
+/*   Updated: 2026/10/25 01:55:13 by gbaghsar         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "codexion.h"
+
+void	join_threads(t_simulation *sim)
+{
+	int	i;
+
+	i = 0;
+	while (i < sim->config->number_of_coders)
+	{
+		pthread_join(sim->coders[i].thread, NULL);
+		i++;
+	}
+	pthread_join(sim->scheduler_thread, NULL);
+	pthread_join(sim->monitor_thread, NULL);
+}
+
+int	initialize_threads(t_simulation *sim)
+{
+	int				i;
+	long			start;
+
+	i = 0;
+	clock_gettime(CLOCK_MONOTONIC, &sim->start_time);
+	start = get_time(&sim->start_time);
+	while (i < sim->config->number_of_coders)
+		sim->coders[i++].last_comp = start;
+	i = 0;
+	if (pthread_create(&sim->monitor_thread, NULL, monitor_thread, sim) != 0)
+		return (0);
+	if (pthread_create(&sim->scheduler_thread,
+			NULL, scheduler_thread, sim) != 0)
+		return (0);
+	while (i < sim->config->number_of_coders)
+	{
+		sim->params[i].i = i;
+		sim->params[i].sim = sim;
+		if (pthread_create(&sim->coders[i].thread,
+				NULL, coder_thread, &sim->params[i]) != 0)
+			return (0);
+		i++;
+	}
+	join_threads(sim);
+	return (1);
+}
