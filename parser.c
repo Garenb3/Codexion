@@ -33,7 +33,7 @@ int	is_valid(char *arg)
 	}
 	if (i == 0 || result > INT_MAX || arg[i])
 	{
-		printf("Invalid Number: %d\n", arg);
+		printf("Invalid Number: %s\n", arg);
 		return (-1);
 	}
 	if (!arg)

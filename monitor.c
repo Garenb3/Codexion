@@ -6,7 +6,7 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:23:36 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/11/24 02:21:47 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/23 19:05:25 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	monitor_cont(t_simulation *sim)
 	while (i < sim->config->number_of_coders)
 	{
 		coder = &sim->coders[i];
-		if (coder->compiles_done < sim->config->number_of_coders
+		if (coder->compiles_done < sim->config->number_of_compiles_required
 			&& curr >= compute_deadline(coder, sim))
 		{
 			sim->finished = 1;

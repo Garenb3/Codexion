@@ -6,7 +6,7 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:39:58 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/11/24 03:51:03 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/23 19:13:56 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,8 @@ int	blocked_by_earlier(t_simulation *sim, t_request req, int count)
 	i = 0;
 	while (i < count)
 	{
-		if (requests_conflict(sim, sch->deferred_reqs[i], req))
+		if ((requests_conflict(sim, sch->deferred_reqs[i], req))
+			&& delays(sim, sch->deferred_reqs[i]))
 			return (1);
 		i++;
 	}

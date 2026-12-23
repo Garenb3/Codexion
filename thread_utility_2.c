@@ -6,7 +6,7 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:40:19 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/11/24 03:25:37 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/23 19:09:39 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ void	output(t_simulation *sim, char *type, int id, long curr)
 		printf("%ld %d %s\n", ms, id, msg);
 		if (flag)
 			printf("%ld %d %s\n", ms, id, msg);
-		if (strcmp("burn", msg) == 0)
+		if (strcmp("burn", type) == 0)
 			sim->log_stopped = 1;
 	}
 	pthread_mutex_unlock(&sim->out_mutex);

@@ -6,7 +6,7 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:41:04 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/11/24 03:33:15 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/23 18:59:32 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ int	after_compilation(t_simulation *sim, t_coder *coder)
 			sim->finished = 1;
 	}
 	wake_all(sim->scheduler);
-	running = sim->finished;
+	running = !sim->finished;
 	pthread_mutex_unlock(&sim->scheduler->mutex);
 	return (running);
 }
