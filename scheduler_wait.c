@@ -6,7 +6,7 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:39:58 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/12/24 00:19:37 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/24 00:37:40 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,6 @@ int	delays(t_simulation *sim, t_request request)
 	ready = coder->left->cooldown_until;
 	if (coder->right->cooldown_until > ready)
 		ready = coder->right->cooldown_until;
-	return (ready < get_time(NULL) + sim->config->time_to_compile
+	return (ready + 2 < get_time(NULL) + sim->config->time_to_compile
 		+ sim->config->dongle_cooldown);
 }
