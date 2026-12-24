@@ -96,6 +96,7 @@ t_scheduler	*initialize_scheduler(t_simulation *sim)
 	}
 	sch->request_count = 0;
 	sch->deferred_count = 0;
+	sch->next_sequence = 0;
 	sim->scheduler_init = 1;
 	return (sch);
 }

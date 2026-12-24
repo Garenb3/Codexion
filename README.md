@@ -53,7 +53,7 @@ Each state change is printed as `timestamp_in_ms coder_number message`.
 - *Hold and wait:* the scheduler gives a coder both dongles at once, or neither. No coder keeps one dongle while waiting for the other.
 - *Circular wait:* the two dongle mutexes are always locked in increasing dongle id order.
 
-**Starvation.** Requests are stored in a binary heap written for this project. With `fifo` they are ordered by request time, with `edf` by deadline (`last_compile_start + time_to_burnout`). Equal values are ordered by coder number. A waiting request holds back a lower priority neighbour if letting that neighbour compile could delay it. A neighbour that would not delay it may go ahead, so unrelated dongles are not left idle.
+**Starvation.** Requests are stored in a binary heap written for this project. With `fifo`, they are ordered by their insertion order, using a sequence number assigned when each request enters the scheduler. With `edf`, they are ordered by deadline (`last_compile_start + time_to_burnout`), with coder number used to break ties. A waiting request holds back a lower-priority neighbour if letting that neighbour compile could delay it. A neighbour that would not delay it may go ahead, so unrelated dongles are not left idle.
 
 **Cooldown.** Each dongle stores `cooldown_until`. It is not granted before that time. 
 The scheduler thread checks the waiting requests again every 0.5 ms.
@@ -75,6 +75,8 @@ The program uses one thread per coder, one scheduler thread and one monitor thre
 | `dongle->mutex` | Protects the state of one dongle (`available`, `cooldown_until`) |
 | `out_mutex` | Protects the output and `log_stopped` |
 
+**Event notification.** The program uses a POSIX condition variable (`scheduler->grant`) to notify waiting coder threads when dongles are granted or the simulation finishes. Coders wait in a loop that checks the shared state, so spurious wakeups are handled correctly. No separate custom event abstraction is implemented.
+
 **Coder and scheduler.** A coder locks the scheduler mutex, inserts a request, then waits on `grant` until `has_dongles` is set. The scheduler thread checks the request heap every 0.5 ms and broadcasts `grant` when it gives out dongles. The wait is inside a loop, so a spurious wakeup is harmless.
 
 **Coder and monitor.** Coders do not talk to each other or to the monitor directly. They share data protected by the scheduler mutex: the monitor reads `last_comp` and `compiles_done` while holding it, and coders check `finished` under the same mutex while they work.
@@ -92,7 +94,10 @@ The program uses one thread per coder, one scheduler thread and one monitor thre
 
 ### Use of AI
 
-- Inform of hidden uncaught and unhandled errors.
-- Creating the Makefile.
-- draft this README.
-- Verify code abides by all the subject requirements.
+AI tools were used to:
+- Help identify potential errors and edge cases.
+- Assist with creating the Makefile.
+- Help draft and review this README.
+- Review the implementation against the subject requirements.
+
+All implementation decisions and final code were reviewed by the project author.

@@ -6,7 +6,7 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:41:04 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/12/24 00:24:57 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:43:39 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ int	request_dongles(t_simulation *sim, t_request req)
 		return (0);
 	}
 	req.request_time = get_time(NULL);
+	req.sequence = sim->scheduler->next_sequence++;
 	if (!insert(sim, req))
 	{
 		sim->finished = 1;

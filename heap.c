@@ -14,21 +14,10 @@
 
 int	comparison(t_simulation *sim, t_request *r1, t_request *r2)
 {
-	long	r1_measurement;
-	long	r2_measurement;
-
 	if (sim->config->scheduler_type == fifo)
-	{
-		r1_measurement = r1->request_time;
-		r2_measurement = r2->request_time;
-	}
-	else
-	{
-		r1_measurement = r1->deadline;
-		r2_measurement = r2->deadline;
-	}
-	if (r1_measurement != r2_measurement)
-		return (r1_measurement < r2_measurement);
+		return (r1->sequence < r2->sequence);
+	if (r1->deadline != r2->deadline)
+		return (r1->deadline < r2->deadline);
 	return (r1->coder_id < r2->coder_id);
 }
 

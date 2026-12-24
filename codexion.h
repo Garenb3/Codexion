@@ -41,9 +41,10 @@ typedef struct s_config
 
 typedef struct s_request
 {
-	int		coder_id;
-	long	request_time;
-	long	deadline;
+	int				coder_id;
+	long			request_time;
+	long			deadline;
+	unsigned long	sequence;
 }	t_request;
 
 typedef struct s_scheduler
@@ -54,6 +55,7 @@ typedef struct s_scheduler
 	int				deferred_count;
 	pthread_mutex_t	mutex;
 	pthread_cond_t	grant;
+	unsigned long	next_sequence;
 }	t_scheduler;
 
 typedef struct s_dongle
