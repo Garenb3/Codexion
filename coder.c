@@ -6,7 +6,7 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:41:04 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/12/24 13:43:39 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/24 14:45:44 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,7 +110,7 @@ void	*coder_thread(void	*params)
 	while (is_active(sim, coder))
 	{
 		req = (t_request){
-			coder->id, get_time(NULL), compute_deadline(coder, sim)};
+			coder->id, get_time(NULL), compute_deadline(coder, sim), 0};
 		if (!request_dongles(sim, req))
 			break ;
 		if (!wait_for_grant(sim, coder))
