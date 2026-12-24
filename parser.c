@@ -36,13 +36,6 @@ int	is_valid(char *arg)
 		printf("Invalid Number: %s\n", arg);
 		return (-1);
 	}
-	if (!arg)
-		return (-1);
-	if (arg[0] == '-')
-	{
-		printf("Negative values are not allowed. Caught %s\n", arg);
-		return (-1);
-	}
 	return ((int)result);
 }
 

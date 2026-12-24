@@ -55,7 +55,8 @@ Each state change is printed as `timestamp_in_ms coder_number message`.
 
 **Starvation.** Requests are stored in a binary heap written for this project. With `fifo` they are ordered by request time, with `edf` by deadline (`last_compile_start + time_to_burnout`). Equal values are ordered by coder number. A waiting request holds back a lower priority neighbour if letting that neighbour compile could delay it. A neighbour that would not delay it may go ahead, so unrelated dongles are not left idle.
 
-**Cooldown.** Each dongle stores `cooldown_until`. It is not granted before that time. While waiting for a cooldown to end, the scheduler sleeps with `pthread_cond_timedwait`.
+**Cooldown.** Each dongle stores `cooldown_until`. It is not granted before that time. 
+The scheduler thread checks the waiting requests again every 0.5 ms.
 
 **Burnout detection.** A separate monitor thread checks every coder's deadline about every millisecond. When a deadline has passed, it sets the finished flag, prints the burnout message and wakes the waiting threads.
 
@@ -74,7 +75,7 @@ The program uses one thread per coder, one scheduler thread and one monitor thre
 | `dongle->mutex` | Protects the state of one dongle (`available`, `cooldown_until`) |
 | `out_mutex` | Protects the output and `log_stopped` |
 
-**Coder and scheduler.** A coder locks the scheduler mutex, inserts a request, signals `orchestrator`, then waits on `grant` until `has_dongles` is set. The wait is inside a loop, so a spurious wakeup is harmless. After compiling, it releases both dongles and broadcasts both conditions.
+**Coder and scheduler.** A coder locks the scheduler mutex, inserts a request, then waits on `grant` until `has_dongles` is set. The scheduler thread checks the request heap every 0.5 ms and broadcasts `grant` when it gives out dongles. The wait is inside a loop, so a spurious wakeup is harmless.
 
 **Coder and monitor.** Coders do not talk to each other or to the monitor directly. They share data protected by the scheduler mutex: the monitor reads `last_comp` and `compiles_done` while holding it, and coders check `finished` under the same mutex while they work.
 
@@ -86,16 +87,12 @@ The program uses one thread per coder, one scheduler thread and one monitor thre
 
 - [POSIX Threads Programming, LLNL](https://hpc-tutorials.llnl.gov/posix/)
 - [pthreads manual page](https://man7.org/linux/man-pages/man7/pthreads.7.html)
-- [pthread_cond_timedwait, POSIX specification](https://pubs.opengroup.org/onlinepubs/9699919799/functions/pthread_cond_timedwait.html)
 - [Dining philosophers problem](https://en.wikipedia.org/wiki/Dining_philosophers_problem)
 - [Deadlock and Coffman's conditions](https://en.wikipedia.org/wiki/Deadlock_(computer_science))
-- [Earliest deadline first scheduling](https://en.wikipedia.org/wiki/Earliest_deadline_first_scheduling)
 
 ### Use of AI
 
-Claude (by Anthropic) was used to:
-
-- check the code against the subject and run tests;
-- find bugs in `parser.c`, `coder.c`, `monitor.c`, `thread_utility_2.c` and the scheduling logic;
-- suggest fixes, including `delays`, `take_dongles`, thread creation failure handling and parts of the `Makefile`;
+- Inform of hidden uncaught and unhandled errors.
+- Creating the Makefile.
 - draft this README.
+- Verify code abides by all the subject requirements.
