@@ -42,7 +42,6 @@ typedef struct s_config
 typedef struct s_request
 {
 	int				coder_id;
-	long			request_time;
 	long			deadline;
 	unsigned long	sequence;
 }	t_request;
@@ -107,7 +106,7 @@ typedef struct s_thread_params
 
 t_config		*parser(char **argv);
 long			get_time(struct timespec *param);
-void			output(t_simulation *sim, char *type, int id, long curr);
+void			output(t_simulation *sim, char *type, int id);
 t_simulation	*initialize_program(t_simulation *sim);
 int				pop(t_simulation *sim, t_request *min);
 int				insert(t_simulation *sim, t_request new);

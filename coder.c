@@ -6,7 +6,7 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:41:04 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/12/24 14:45:44 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:14:07 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ int	request_dongles(t_simulation *sim, t_request req)
 		pthread_mutex_unlock(&sim->scheduler->mutex);
 		return (0);
 	}
-	req.request_time = get_time(NULL);
 	req.sequence = sim->scheduler->next_sequence++;
 	if (!insert(sim, req))
 	{
@@ -81,15 +80,15 @@ int	wait_for_grant(t_simulation *sim, t_coder *coder)
 
 int	coder_cycle(t_simulation *sim, t_coder *coder)
 {
-	output(sim, "compile", coder->id, coder->last_comp);
+	output(sim, "compile", coder->id);
 	if (!work(sim, sim->config->time_to_compile))
 		return (0);
 	if (!after_compilation(sim, coder))
 		return (0);
-	output(sim, "debug", coder->id, get_time(NULL));
+	output(sim, "debug", coder->id);
 	if (!work(sim, sim->config->time_to_debug))
 		return (0);
-	output(sim, "refactor", coder->id, get_time(NULL));
+	output(sim, "refactor", coder->id);
 	if (!work(sim, sim->config->time_to_refactor))
 		return (0);
 	return (1);
@@ -106,11 +105,11 @@ void	*coder_thread(void	*params)
 	sim = p->sim;
 	coder = &sim->coders[p->i];
 	if (sim->config->number_of_coders == 1)
-		output(sim, "take", coder->id, get_time(NULL));
+		output(sim, "take", coder->id);
 	while (is_active(sim, coder))
 	{
 		req = (t_request){
-			coder->id, get_time(NULL), compute_deadline(coder, sim), 0};
+			coder->id, compute_deadline(coder, sim), 0};
 		if (!request_dongles(sim, req))
 			break ;
 		if (!wait_for_grant(sim, coder))

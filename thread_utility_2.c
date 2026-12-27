@@ -6,7 +6,7 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:40:19 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/12/23 20:41:50 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:08:28 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,11 +25,12 @@ char	*get_msg(char *type)
 	return ("burned out");
 }
 
-void	output(t_simulation *sim, char *type, int id, long curr)
+void	output(t_simulation *sim, char *type, int id)
 {
 	char	*msg;
 	int		flag;
 	long	ms;
+	long	curr;
 
 	flag = 0;
 	msg = get_msg(type);
@@ -38,6 +39,7 @@ void	output(t_simulation *sim, char *type, int id, long curr)
 	pthread_mutex_lock(&sim->out_mutex);
 	if (!sim->log_stopped)
 	{
+		curr = get_time(NULL);
 		ms = curr - get_time(&sim->start_time);
 		printf("%ld %d %s\n", ms, id, msg);
 		if (flag)

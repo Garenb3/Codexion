@@ -6,7 +6,7 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:23:36 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/12/24 00:25:06 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:14:13 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	monitor_cont(t_simulation *sim)
 			&& curr >= compute_deadline(coder, sim))
 		{
 			sim->finished = 1;
-			output(sim, "burn", coder->id, curr);
+			output(sim, "burn", coder->id);
 			pthread_cond_broadcast(&sim->scheduler->grant);
 			return (0);
 		}

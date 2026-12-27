@@ -6,7 +6,7 @@
 /*   By: gbaghsar <gbaghsar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:24:18 by gbaghsar          #+#    #+#             */
-/*   Updated: 2026/12/24 00:25:11 by gbaghsar         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:14:29 by gbaghsar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	take_dongles(t_simulation *sim, t_coder *coder, long current)
 
 	ready = current + sim->config->time_to_compile
 		+ sim->config->dongle_cooldown;
-	output(sim, "take", coder->id, current);
+	output(sim, "take", coder->id);
 	coder->right->available = 0;
 	coder->left->available = 0;
 	coder->left->cooldown_until = ready;
